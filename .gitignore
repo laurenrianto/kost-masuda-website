@@ -1,0 +1,21 @@
+# Konfigurasi lokal berisi password database laptop
+app/config/local.php
+.env
+.env.*
+!.env.example
+
+# File sementara dan keluaran lokal
+cloudflared.log
+*.log
+__pycache__/
+*.pyc
+Kost-Masuda-Fase4-Pengumpulan.zip
+# Dump mentah memuat hash sandi dan isi database lokal
+sql/kost_masuda_export.sql
+
+# Render dan cuplikan sementara dari pembuatan slide
+deck/render/
+deck/preview/
+deck/preview-naskah/
+docs/template-preview/
+mockup/shot-*.png

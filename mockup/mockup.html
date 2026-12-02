@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Kost Masuda</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10231c; --muted:#61736a; --paper:#f6f4ed; --card:#fff;
+    --brand:#0e5c3f; --brand-2:#157a54; --soft:#e7f1eb; --accent:#c9822a;
+    --line:#e4e1d6; --warn:#b4541f; --warn-soft:#fbeee4;
+    --r:14px; --shadow:0 1px 2px rgba(16,35,28,.05),0 8px 24px -12px rgba(16,35,28,.18);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:#e9e6dc; font-family:'Plus Jakarta Sans',-apple-system,'Segoe UI',sans-serif;
+    color:var(--ink); padding:18px; -webkit-font-smoothing:antialiased;
+  }
+  .tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+  .tabs .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7b8578;font-weight:700;margin-right:8px}
+  .tab{border:1px solid #d5d1c4;background:#f1eee5;color:#4d5a52;font:600 12.5px/1 inherit;padding:9px 14px;border-radius:8px;cursor:pointer;transition:.15s}
+  .tab:hover{background:#fff}
+  .tab.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px -6px rgba(14,92,63,.7)}
+  .frame{background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(16,35,28,.5);border:1px solid #d9d5c8}
+  .chrome{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#f0ede3;border-bottom:1px solid var(--line)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#cfcabc}
+  .dot.r{background:#e0a3a0}.dot.y{background:#e2cb93}.dot.g{background:#a9c4a6}
+  .url{margin-left:8px;flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:11.5px;color:#8a938c}
+  .screen{display:none;height:880px;overflow:auto;background:var(--paper)}
+  .screen.on{display:block}
+  .screen::-webkit-scrollbar{width:9px}
+  .screen::-webkit-scrollbar-thumb{background:#d3cfc1;border-radius:9px}
+
+  /* ---------- shared ---------- */
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.7)}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-.02em}
+  .mark{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:14px}
+  .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:13px;color:var(--muted);font-weight:600}
+  .btn{border:0;font:700 13px/1 inherit;padding:11px 16px;border-radius:10px;cursor:pointer;background:var(--brand);color:#fff}
+  .btn:hover{background:var(--brand-2)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn.sm{padding:7px 11px;font-size:12px;border-radius:8px}
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;background:var(--soft);color:var(--brand)}
+  .badge.warn{background:var(--warn-soft);color:var(--warn)}
+  .badge.grey{background:#eceade;color:#6b756c}
+  .chip{font-size:11px;color:#4e5c53;background:#f2f0e7;border:1px solid #e6e3d7;padding:3px 8px;border-radius:6px}
+  h1,h2,h3,h4{margin:0;letter-spacing:-.03em}
+  .muted{color:var(--muted)}
+
+  /* ---------- landing ---------- */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;padding:40px 28px 30px;align-items:center}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
+  .hero h1{font-size:38px;line-height:1.06;margin:12px 0 14px;font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--brand)}
+  .hero p{font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 20px;max-width:46ch}
+  .search{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;gap:8px;box-shadow:var(--shadow)}
+  .search input,.search select{border:0;background:#f6f4ed;border-radius:8px;padding:10px 12px;font:600 12.5px inherit;color:var(--ink);outline:0}
+  .search input{flex:1}
+  .stats{display:flex;gap:26px;margin-top:22px}
+  .stat b{display:block;font-size:20px;letter-spacing:-.04em}
+  .stat span{font-size:11px;color:var(--muted);font-weight:600}
+  .hero-art{background:linear-gradient(150deg,#0e5c3f,#157a54 55%,#1d8a5f);border-radius:18px;height:270px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .hero-art .glow{position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.13)}
+  .hero-art .card-float{position:absolute;left:20px;bottom:20px;right:20px;background:rgba(255,255,255,.94);border-radius:12px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center}
+  .hero-art .card-float b{font-size:14px}
+  .hero-art .card-float span{font-size:11px;color:var(--muted)}
+  .rooms{padding:4px 28px 24px}
+  .rooms-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+  .rooms-head h2{font-size:19px}
+  .rooms-head p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .room{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+  .room .ph{height:104px;background:#eef2ec;position:relative;display:grid;place-items:center;border-bottom:1px solid #e6ebe4}
+  .room .ph svg{width:104px;height:70px;opacity:.85}
+  .room .ph .cap{position:absolute;right:9px;bottom:7px;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#9aa89c;font-weight:700}
+  .room .ph .badge{position:absolute;top:9px;left:9px;background:rgba(255,255,255,.94)}
+  .room .body{padding:12px 13px 13px}
+  .room h4{font-size:14px;margin-bottom:2px}
+  .room .loc{font-size:11px;color:var(--muted);margin-bottom:9px}
+  .room .chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:11px}
+  .room .foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #f0eee5}
+  .room .price{font-size:14px;font-weight:800}
+  .room .price small{font-weight:600;font-size:10.5px;color:var(--muted)}
+  .strip{background:#10231c;color:#dfe7e1;padding:14px 28px;display:flex;justify-content:space-between;font-size:11.5px}
+  /* ---------- login ---------- */
+  .login{display:grid;grid-template-columns:.95fr 1.05fr;height:100%}
+  .login .side{background:linear-gradient(160deg,#0e5c3f,#126b49 60%,#178055);color:#eaf3ee;padding:38px 34px;display:flex;flex-direction:column;justify-content:space-between}
+  .login .side h2{font-size:26px;line-height:1.2;margin:0 0 12px;color:#fff}
+  .login .side p{font-size:12.5px;line-height:1.7;color:#cfe3d8;margin:0;max-width:32ch}
+  .login .side .quote{border-left:2px solid rgba(255,255,255,.35);padding-left:14px;font-size:12px;color:#d8e9e0}
+  .login .form{padding:44px 40px;background:#fff;display:flex;flex-direction:column;justify-content:center}
+  .login .form h3{font-size:22px;margin-bottom:6px}
+  .login .form .sub{font-size:12.5px;color:var(--muted);margin-bottom:22px}
+  .seg{display:flex;background:#f2f0e7;border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:20px}
+  .seg button{flex:1;border:0;background:transparent;font:700 12.5px inherit;padding:9px;border-radius:8px;color:#6b756c;cursor:pointer}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,35,28,.12)}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:11.5px;font-weight:700;margin-bottom:6px;color:#3d4b43}
+  .field input{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:600 13px inherit;background:#fbfaf6;outline:0}
+  .field input:focus{border-color:var(--brand);background:#fff}
+  .hint{font-size:11px;color:var(--muted);background:#f6f4ed;border:1px dashed var(--line);border-radius:9px;padding:9px 11px;margin-top:16px;line-height:1.6}
+
+  /* ---------- admin ---------- */
+  .shell{display:grid;grid-template-columns:186px 1fr;height:100%}
+  .side-nav{background:#10231c;color:#cfdad3;padding:18px 12px;display:flex;flex-direction:column;gap:3px}
+  .side-nav .brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:14px;padding:6px 8px 18px}
+  .side-nav a{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;color:#b9c8c0;text-decoration:none;padding:9px 10px;border-radius:8px}
+  .side-nav a.on{background:rgba(255,255,255,.1);color:#fff}
+  .side-nav a span.n{font-size:10px;background:var(--accent);color:#fff;border-radius:4px;padding:1px 6px}
+  .side-nav .grp{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#7b8d84;padding:14px 10px 6px;font-weight:800}
+  .main{padding:18px 20px;background:var(--paper);overflow:auto}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .topbar h2{font-size:19px}
+  .topbar p{margin:3px 0 0;font-size:11.5px;color:var(--muted)}
+  .who{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);padding:6px 12px 6px 6px;border-radius:8px;font-size:12px;font-weight:700}
+  .who .av{width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:10.5px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:16px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+  .kpi span{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .kpi b{display:block;font-size:22px;letter-spacing:-.04em;margin:5px 0 2px}
+  .kpi i{font-style:normal;font-size:10.5px;color:var(--brand);font-weight:700}
+  .cols{display:grid;grid-template-columns:1.55fr 1fr;gap:12px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .panel-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #f0eee5}
+  .panel-h h4{font-size:13px}
+  .panel-h a{font-size:11px;font-weight:700;color:var(--brand);text-decoration:none}
+  table{width:100%;border-collapse:collapse;font-size:11.5px}
+  th{text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:#8b948c;padding:8px 14px;background:#fbfaf6;border-bottom:1px solid #f0eee5}
+  td{padding:10px 14px;border-bottom:1px solid #f5f3ec;vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  td b{font-weight:700}
+  .acts{display:flex;gap:5px}
+  .mini{border:1px solid var(--line);background:#fff;border-radius:6px;font:700 10.5px inherit;padding:5px 8px;cursor:pointer;color:#42504a}
+  .mini.ok{background:var(--brand);border-color:var(--brand);color:#fff}
+  .mini.no{color:var(--warn);border-color:#eed9c9}
+  .tix{padding:10px 14px;border-bottom:1px solid #f5f3ec}
+  .tix:last-child{border-bottom:0}
+  .tix .r1{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px}
+  .tix .r1 b{font-size:11.5px}
+  .tix p{margin:0;font-size:11px;color:var(--muted);line-height:1.5}
+
+  /* ---------- portal ---------- */
+  .portal{padding:0 0 30px}
+  .pnav{display:flex;align-items:center;justify-content:space-between;padding:14px 26px;background:#fff;border-bottom:1px solid var(--line)}
+  .pnav .menu{display:flex;gap:20px;font-size:12.5px;font-weight:600;color:var(--muted)}
+  .pnav .menu b{color:var(--brand)}
+  .pbody{padding:24px 26px}
+  .hello{font-size:22px;margin-bottom:4px}
+  .pbody .sub{font-size:12.5px;color:var(--muted);margin-bottom:18px}
+  .lease{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;box-shadow:var(--shadow);margin-bottom:14px}
+  .lease .k{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#8b948c;font-weight:800;margin-bottom:5px}
+  .lease .v{font-size:13.5px;font-weight:700}
+  .lease .v small,.lease .v span{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:3px}
+  .bar{height:6px;background:#eeece2;border-radius:99px;margin-top:9px;overflow:hidden}
+  .bar i{display:block;height:100%;width:38%;background:var(--brand);border-radius:99px}
+  .qa{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:14px}
+  .qcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}
+  .qcard:hover{border-color:#c9d6cb}
+  .qcard .ic{width:28px;height:28px;border-radius:8px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:13px;margin-bottom:9px}
+  .qcard b{font-size:12.5px;display:block;margin-bottom:2px}
+  .qcard span{font-size:11px;color:var(--muted)}
+  /* ---------- halaman legal ---------- */
+  .legal{max-width:760px;margin:0 auto;padding:30px 26px 44px;background:#fff;min-height:100%}
+  .legal .kicker{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+  .legal h1{font-size:24px;margin:9px 0 6px}
+  .legal .meta{font-size:11.5px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .legal h3{font-size:13.5px;margin:22px 0 6px}
+  .legal p,.legal li{font-size:12.5px;line-height:1.8;color:#42504a;margin:0 0 8px}
+  .legal ul{padding-left:19px;margin:4px 0 10px}
+  .legal li{margin-bottom:4px}
+  .legal .note{background:#f6f4ed;border-left:3px solid var(--brand);padding:11px 14px;font-size:12px;line-height:1.7;border-radius:0 8px 8px 0;margin:14px 0;color:#3d4b43}
+  .legal a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="tabs">
+  <span class="lbl">Mockup</span>
+  <button class="tab on" data-s="landing">1 · Beranda Publik</button>
+  <button class="tab" data-s="login">2 · Login</button>
+  <button class="tab" data-s="admin">3 · Dashboard Admin</button>
+  <button class="tab" data-s="user">4 · Portal Penghuni</button>
+  <button class="tab" data-s="privasi">5 · Kebijakan Privasi</button>
+  <button class="tab" data-s="syarat">6 · Syarat &amp; Ketentuan</button>
+</div>
+
+<div class="frame">
+  <div class="chrome">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="url" id="urlbar">kostmasuda.test/</span>
+  </div>
+
+  <!-- ================= 1. LANDING ================= -->
+  <section class="screen on" id="s-landing">
+    <nav class="nav">
+      <div class="logo"><span class="mark">KM</span> Kost Masuda</div>
+      <ul><li>Kamar</li><li>Fasilitas</li><li>Lokasi</li><li>Tentang</li></ul>
+      <button class="btn sm">Masuk</button>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Dramaga · Bogor</div>
+        <h1>Sewa kamar kos<br><em>tanpa tanya stok</em>.</h1>
+        <p>5 gedung di Dramaga, Babakan, Ciomas, dan Tanah Sareal. Harga, status, dan fasilitas tiap kamar dibaca langsung dari basis data pengelolaan, jadi yang tampil tersedia memang bisa diajukan. Tidak perlu tanya ketersediaan lewat chat.</p>
+        <div class="search">
+          <select aria-label="Tipe gedung"><option>Semua tipe</option><option>Rukos</option><option>Apartemen</option></select>
+          <input aria-label="Lokasi" value="Dramaga, Bogor">
+          <button class="btn">Cari kamar</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>5</b><span>Gedung</span></div>
+          <div class="stat"><b>12</b><span>Unit kamar</span></div>
+          <div class="stat"><b>7</b><span>Tersedia</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="glow"></div>
+        <div class="card-float">
+          <div><b>Kamar A3 · Rukos Cempaka</b><br><span>AC · WiFi · KM dalam · Rp1.600.000/bln</span></div>
+          <span class="badge">Tersedia</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rooms">
+      <div class="rooms-head">
+        <div><h2>Kamar tersedia</h2><p>Diperbarui otomatis dari status kamar pada basis data</p></div>
+        <button class="btn ghost sm">Lihat semua →</button>
+      </div>
+      <div class="grid">
+        <div class="room">
+          <div class="ph"><span class="badge">Tersedia</span><svg viewBox="0 0 120 80" fill="none" stroke="#9fb3a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 66h104"/><rect x="18" y="34" width="38" height="26" rx="2"/><path d="M18 44h38"/><path d="M22 34v-6a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v6"/><rect x="66" y="40" width="26" height="20" rx="2"/><path d="M66 50h26"/><path d="M72 66v-6M86 66v-6"/><path d="M100 20v46"/></svg><span class="cap">Denah</span></div>
+          <div class="body">
+            <h4>Kamar A3 · GDG001</h4>
+            <div class="loc">Jl. Cempaka No. 12, Dramaga · Rukos</div>
+            <div class="chips"><span class="chip">AC</span><span class="chip">WiFi</span><span class="chip">KM Dalam</span><span class="chip">Meja</span></div>
+            <div class="foot"><div class="price">Rp1.600.000 <small>/bln</small></div><button class="btn sm">Ajukan</button></div>
+          </div>
+        </div>
+        <div class="room">
+          <div class="ph"><span class="badge">Tersedia</span><svg viewBox="0 0 120 80" fill="none" stroke="#9fb3a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 66h104"/><rect x="18" y="34" width="38" height="26" rx="2"/><path d="M18 44h38"/><path d="M22 34v-6a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v6"/><rect x="66" y="40" width="26" height="20" rx="2"/><path d="M66 50h26"/><path d="M72 66v-6M86 66v-6"/><path d="M100 20v46"/></svg><span class="cap">Denah</span></div>
+          <div class="body">
+            <h4>Kamar B1 · GDG003</h4>
+            <div class="loc">Jl. Kenanga No. 8, Ciomas · Rukos</div>
+            <div class="chips"><span class="chip">WiFi</span><span class="chip">Kasur</span><span class="chip">Dapur</span></div>
+            <div class="foot"><div class="price">Rp1.200.000 <small>/bln</small></div><button class="btn sm">Ajukan</button></div>
+          </div>
+        </div>
+        <div class="room">
+          <div class="ph"><span class="badge">Tersedia</span><svg viewBox="0 0 120 80" fill="none" stroke="#9fb3a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 66h104"/><rect x="18" y="34" width="38" height="26" rx="2"/><path d="M18 44h38"/><path d="M22 34v-6a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v6"/><rect x="66" y="40" width="26" height="20" rx="2"/><path d="M66 50h26"/><path d="M72 66v-6M86 66v-6"/><path d="M100 20v46"/></svg><span class="cap">Denah</span></div>
+          <div class="body">
+            <h4>Kamar 201 · GDG004</h4>
+            <div class="loc">Jl. Anggrek No. 21, Tanah Sareal · Apartemen</div>
+            <div class="chips"><span class="chip">AC</span><span class="chip">WiFi</span><span class="chip">Water Heater</span></div>
+            <div class="foot"><div class="price">Rp2.000.000 <small>/bln</small></div><button class="btn sm">Ajukan</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <span>© 2026 Kost Masuda · Sistem Pengelolaan Kost</span>
+      <span style="display:flex;gap:18px">
+        <a href="#" data-goto="privasi" style="color:#cfdad3;text-decoration:none">Kebijakan Privasi</a>
+        <a href="#" data-goto="syarat" style="color:#cfdad3;text-decoration:none">Syarat &amp; Ketentuan</a>
+      </span>
+    </div>
+  </section>
+
+  <!-- ================= 2. LOGIN ================= -->
+  <section class="screen" id="s-login">
+    <div class="login">
+      <div class="side">
+        <div class="logo" style="color:#fff"><span class="mark" style="background:rgba(255,255,255,.16)">KM</span> Kost Masuda</div>
+        <div>
+          <h2>Satu akun,<br>dua peran.</h2>
+          <p>Pengurus mengelola gedung, kamar, dan persetujuan sewa. Penghuni memantau sewa serta mengirim keluhan.</p>
+        </div>
+        <div class="quote">Pemilik, pengurus, gedung, kamar, sewa, dan keluhan tercatat dalam satu basis data yang sama.<br><b style="color:#fff">Kost Masuda, Dramaga</b></div>
+      </div>
+      <div class="form">
+        <h3>Masuk ke akun</h3>
+        <div class="sub">Pilih peran, lalu gunakan ID yang terdaftar.</div>
+        <div class="seg"><button class="on">Admin / Pengurus</button><button>Penghuni</button></div>
+        <div class="field"><label>ID Pengurus</label><input value="STF003"></div>
+        <div class="field"><label>Kata sandi</label><input type="password" value="••••••••"></div>
+        <button class="btn" style="width:100%;padding:13px;margin-top:4px">Masuk sebagai pengurus</button>
+        <div class="hint"><b>Akun demo:</b> STF003 / kostmasuda &nbsp;·&nbsp; STF001 (Marketing)<br>Penghuni: CLN001 / kostmasuda</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. ADMIN ================= -->
+  <section class="screen" id="s-admin">
+    <div class="shell">
+      <aside class="side-nav">
+        <div class="brand"><span class="mark" style="width:26px;height:26px;font-size:12px">KM</span> Kost Masuda</div>
+        <a class="on">Dashboard</a>
+        <div class="grp">Master</div>
+        <a>Gedung <span class="n">5</span></a>
+        <a>Kamar <span class="n">12</span></a>
+        <a>Fasilitas</a>
+        <div class="grp">Transaksi</div>
+        <a>Penyewaan <span class="n">2</span></a>
+        <a>Keluhan <span class="n">4</span></a>
+        <a>Blacklist</a>
+        <div class="grp">Lain</div>
+        <a>Pemilik</a>
+        <a>Pengurus</a>
+        <a>Laporan</a>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <div><h2>Dashboard</h2><p>Ringkasan operasional kost · 29 November 2026</p></div>
+          <div class="who"><span class="av">AF</span> Ahmad Fauzi · Pengurus Gedung</div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><span>Gedung</span><b>5</b><i>3 dikelola Anda</i></div>
+          <div class="kpi"><span>Kamar tersedia</span><b>7 <span style="font-size:12px;color:#8b948c">/ 12</span></b><i>58% ketersediaan</i></div>
+          <div class="kpi"><span>Pengajuan baru</span><b>2</b><i style="color:#b4541f">perlu persetujuan</i></div>
+          <div class="kpi"><span>Pendapatan lunas</span><b>Rp89,4 jt</b><i>5 transaksi</i></div>
+        </div>
+
+        <div class="cols">
+          <div class="panel">
+            <div class="panel-h"><h4>Pengajuan sewa menunggu persetujuan</h4><a>Lihat semua →</a></div>
+            <table>
+              <thead><tr><th>Penyewa</th><th>Kamar</th><th>Periode</th><th>Total</th><th>Aksi</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><b>Andi Pratama</b><br><span class="muted" style="font-size:10.5px">CLN003 · 081311110003</span></td>
+                  <td>B2 · GDG003<br><span class="muted" style="font-size:10.5px">Kenanga, Ciomas</span></td>
+                  <td>1 Des 26<br><span class="muted" style="font-size:10.5px">s.d. 30 Nov 27</span></td>
+                  <td><b>Rp15.000.000</b></td>
+                  <td><div class="acts"><button class="mini ok">Setujui</button><button class="mini no">Tolak</button></div></td>
+                </tr>
+                <tr>
+                  <td><b>Rina Kartika</b><br><span class="muted" style="font-size:10.5px">CLN004 · A14014004</span></td>
+                  <td>202 · GDG004<br><span class="muted" style="font-size:10.5px">Anggrek, T. Sareal</span></td>
+                  <td>15 Nov 26<br><span class="muted" style="font-size:10.5px">s.d. 14 Nov 27</span></td>
+                  <td><b>Rp16.800.000</b></td>
+                  <td><div class="acts"><button class="mini ok">Setujui</button><button class="mini no">Tolak</button></div></td>
+                </tr>
+                <tr>
+                  <td><b>Budi Santoso</b><br><span class="muted" style="font-size:10.5px">CLN001 · A14012001</span></td>
+                  <td>A1 · GDG001<br><span class="muted" style="font-size:10.5px">Cempaka, Dramaga</span></td>
+                  <td>1 Sep 26<br><span class="muted" style="font-size:10.5px">s.d. 31 Agu 27</span></td>
+                  <td><b>Rp18.000.000</b></td>
+                  <td><span class="badge">Aktif</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <div class="panel-h"><h4>Tiket keluhan terbuka</h4><a>4 aktif</a></div>
+            <div class="tix"><div class="r1"><b>Kran air bocor</b><span class="badge warn">Diproses</span></div><p>Siti Rahmawati · Kamar 101 · 24 Nov</p></div>
+            <div class="tix"><div class="r1"><b>Lampu kamar mati</b><span class="badge grey">Baru</span></div><p>Andi Pratama · Kamar B2 · 26 Nov</p></div>
+            <div class="tix"><div class="r1"><b>WiFi lambat</b><span class="badge warn">Diproses</span></div><p>Rina Kartika · Kamar 202 · 27 Nov</p></div>
+            <div class="tix"><div class="r1"><b>Engsel lemari lepas</b><span class="badge grey">Baru</span></div><p>Budi Santoso · Kamar A1 · 28 Nov</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. PORTAL PENGHUNI ================= -->
+  <section class="screen" id="s-user">
+    <div class="portal">
+      <div class="pnav">
+        <div class="logo"><span class="mark">KM</span> Kost Masuda</div>
+        <div class="menu"><b>Beranda</b><span>Kamar Saya</span><span>Keluhan</span><span>Tagihan</span></div>
+        <div class="who"><span class="av">BS</span> Budi Santoso</div>
+      </div>
+      <div class="pbody">
+        <div class="hello">Halo, Budi</div>
+        <div class="sub">Sewa kamu aktif. Pembayaran terakhir tercatat lunas.</div>
+
+        <div class="lease">
+          <div>
+            <div class="k">Kamar</div>
+            <div class="v">A1 · Rukos Cempaka<span>Jl. Cempaka No. 12, Dramaga · GDG001</span></div>
+            <div class="bar"><i></i></div>
+            <div style="font-size:10.5px;color:var(--muted);margin-top:5px">Masa sewa 1 Sep 2026 s.d. 31 Agu 2027</div>
+          </div>
+          <div>
+            <div class="k">Jatuh tempo</div>
+            <div class="v">5 Sep 2026<span>Dibayar 3 Sep 2026 · lunas</span></div>
+            <span class="badge" style="margin-top:8px">Tepat waktu</span>
+          </div>
+          <div>
+            <div class="k">Total biaya</div>
+            <div class="v">Rp18.000.000<span>12 bulan · Rp1.500.000/bln</span></div>
+            <button class="btn ghost sm" style="margin-top:8px">Unduh kuitansi</button>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="qcard"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><b>Ajukan keluhan</b><span>Laporkan kerusakan fasilitas kamar</span></div>
+          <div class="qcard"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></div><b>Lihat kamar lain</b><span>7 unit masih tersedia</span></div>
+          <div class="qcard"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></div><b>Perpanjang sewa</b><span>Ajukan sebelum 31 Jul 2027</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h"><h4>Keluhan saya</h4><a>+ Tiket baru</a></div>
+          <table>
+            <thead><tr><th>Keluhan</th><th>Tanggal</th><th>Status</th><th>Ditangani</th></tr></thead>
+            <tbody>
+              <tr><td><b>AC kamar tidak dingin</b><br><span class="muted" style="font-size:10.5px">Tiket #1 · Kamar A1</span></td><td>20 Nov 2026</td><td><span class="badge">Selesai</span></td><td>Ahmad Fauzi</td></tr>
+              <tr><td><b>Engsel lemari lepas</b><br><span class="muted" style="font-size:10.5px">Tiket #5 · Kamar A1</span></td><td>28 Nov 2026</td><td><span class="badge grey">Baru</span></td><td class="muted">Belum ditugaskan</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. KEBIJAKAN PRIVASI ================= -->
+  <section class="screen" id="s-privasi">
+    <div class="legal">
+      <div class="kicker">Dokumen</div>
+      <h1>Kebijakan Privasi</h1>
+      <div class="meta">Berlaku sejak 29 November 2026 · Kost Masuda, Dramaga, Bogor</div>
+
+      <h3>1. Data yang kami simpan</h3>
+      <p>Kami hanya menyimpan data yang diperlukan untuk mengelola sewa kamar:</p>
+      <ul>
+        <li><b>Identitas penyewa:</b> nama, nomor telepon, tanggal lahir, status mahasiswa IPB, dan NIM bila ada.</li>
+        <li><b>Data sewa:</b> kamar, periode, nominal, tanggal jatuh tempo, dan tanggal pembayaran.</li>
+        <li><b>Keluhan:</b> isi laporan, kamar terkait, pengurus yang menangani, dan status penyelesaian.</li>
+        <li><b>Status reputasi:</b> penanda daftar hitam beserta alasannya, bila pernah dicatat.</li>
+      </ul>
+
+      <h3>2. Tujuan pemrosesan</h3>
+      <ul>
+        <li>Memeriksa kelayakan penyewa: usia minimal 17 tahun atau mahasiswa aktif IPB.</li>
+        <li>Mencatat transaksi sewa dan menagih sesuai tanggal jatuh tempo.</li>
+        <li>Menangani keluhan fasilitas dan mencegah satu kamar dipesan dua kali.</li>
+      </ul>
+
+      <h3>3. Siapa yang dapat mengakses</h3>
+      <p>Data sewa dan keluhan dapat dibaca oleh pengurus yang ditugaskan pada gedung tempat kamu menyewa. Pemilik gedung menerima rekap pendapatan tanpa detail keluhan pribadi. Data tidak dijual, tidak dibagikan ke pihak ketiga, dan tidak dipakai untuk iklan.</p>
+
+      <h3>4. Lama penyimpanan</h3>
+      <p>Data sewa disimpan selama masa sewa berjalan ditambah 12 bulan untuk keperluan administrasi dan penagihan. Data keluhan disimpan 12 bulan setelah tiket dinyatakan selesai.</p>
+
+      <h3>5. Hak kamu</h3>
+      <p>Kamu dapat meminta salinan data, perbaikan data yang keliru, atau penghapusan data yang tidak lagi diperlukan. Permintaan yang berkaitan dengan kewajiban pembukuan dapat ditolak sebagian. Ajukan lewat pengurus gedung atau kontak yang tertera di halaman beranda.</p>
+
+      <h3>6. Cookie dan sesi</h3>
+      <p>Situs ini hanya memakai cookie sesi untuk menjaga status login. Tidak ada cookie iklan maupun pelacakan pihak ketiga.</p>
+
+      <h3>7. Perubahan kebijakan</h3>
+      <p>Bila ada perubahan cara pengelolaan data, halaman ini diperbarui dan tanggal berlakunya diubah. Perubahan berlaku untuk data yang tersimpan setelah tanggal tersebut.</p>
+    </div>
+  </section>
+
+  <!-- ================= 6. SYARAT & KETENTUAN ================= -->
+  <section class="screen" id="s-syarat">
+    <div class="legal">
+      <div class="kicker">Dokumen</div>
+      <h1>Syarat dan Ketentuan</h1>
+      <div class="meta">Berlaku sejak 29 November 2026 · Kost Masuda, Dramaga, Bogor</div>
+
+      <h3>1. Kelayakan penyewa</h3>
+      <p>Penyewa wajib berusia minimal 17 tahun, atau berstatus mahasiswa aktif IPB University dengan NIM yang terdaftar. Sistem menolak transaksi yang tidak memenuhi salah satu syarat tersebut.</p>
+
+      <h3>2. Pengajuan dan persetujuan sewa</h3>
+      <ul>
+        <li>Pengajuan yang dikirim berstatus <b>Dibooking</b> sampai disetujui pengurus.</li>
+        <li>Satu kamar hanya dapat memiliki satu pengajuan aktif pada satu waktu. Aturan ini ditegakkan langsung di basis data.</li>
+        <li>Pengurus dapat menolak pengajuan bila data tidak lengkap atau kamar tidak lagi tersedia.</li>
+      </ul>
+
+      <h3>3. Pembayaran</h3>
+      <p>Pembayaran dilakukan paling lambat pada tanggal jatuh tempo yang tercantum di halaman sewa. Keterlambatan lebih dari 49 hari setelah jatuh tempo tidak dapat dicatat oleh sistem, dan pengajuan dapat dibatalkan.</p>
+
+      <h3>4. Pembatalan</h3>
+      <p>Penyewa dapat mengajukan pembatalan sebelum masa sewa dimulai. Setelah masa sewa berjalan, pembatalan mengikuti kesepakatan dengan pengurus gedung dan tidak menghapus kewajiban yang sudah jatuh tempo.</p>
+
+      <h3>5. Perawatan dan akses kamar</h3>
+      <p>Pengurus berhak masuk ke kamar untuk perawatan terjadwal dengan pemberitahuan sebelumnya, atau tanpa pemberitahuan bila terjadi keadaan darurat seperti kebocoran, korsleting, atau bahaya kebakaran.</p>
+
+      <h3>6. Kerusakan dan kebersihan</h3>
+      <p>Penyewa menjaga kamar dan fasilitas bersama. Kerusakan akibat kelalaian penyewa diperbaiki dengan biaya penyewa, dibuktikan lewat tiket keluhan yang tercatat.</p>
+
+      <h3>7. Daftar hitam</h3>
+      <p>Penyewa dapat dicatat dalam daftar hitam bila menunggak pembayaran melebihi batas, merusak fasilitas, atau melanggar aturan gedung. Pencatatan menyertakan alasan dan tanggal. Penyewa berhak mengajukan keberatan kepada pengurus, dan pencatatan dapat dicabut bila keberatan diterima.</p>
+
+      <h3>8. Batasan tanggung jawab</h3>
+      <p>Pengelola tidak bertanggung jawab atas kehilangan barang pribadi yang tidak dititipkan. Pengelola bertanggung jawab atas pemeliharaan struktur bangunan dan fasilitas bersama.</p>
+
+      <h3>9. Perubahan ketentuan</h3>
+      <p>Ketentuan dapat diperbarui sewaktu-waktu. Versi yang berlaku adalah yang tercantum di halaman ini pada saat transaksi dibuat.</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById('s-'+t.dataset.s).classList.add('on');
+  const u={landing:'kostmasuda.test/',login:'kostmasuda.test/login.php',admin:'kostmasuda.test/admin/dashboard.php',user:'kostmasuda.test/penghuni/dashboard.php',privasi:'kostmasuda.test/privasi.php',syarat:'kostmasuda.test/syarat.php'};
+  document.getElementById('urlbar').textContent=u[t.dataset.s];
+});
+document.querySelectorAll('[data-goto]').forEach(a=>a.onclick=e=>{
+  e.preventDefault();
+  document.querySelector('.tab[data-s="'+a.dataset.goto+'"]').click();
+  document.querySelector('.screen.on').scrollTop=0;
+});
+</script>
+</body>
+</html>
